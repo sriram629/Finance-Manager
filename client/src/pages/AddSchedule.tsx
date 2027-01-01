@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import { scheduleSchema, type ScheduleFormInput, type ScheduleFormData } from "@/lib/form-schemas";
 import {
   Card,
   CardContent,
@@ -73,65 +73,6 @@ const daysOfWeek = [
   "Saturday",
   "Sunday",
 ];
-
-const scheduleSchema = z
-  .object({
-    date: z.string().min(1, { message: "Date is required." }),
-    scheduleType: z.enum(["hourly", "monthly"]),
-    hours: z.coerce.number().optional(),
-    hourlyRate: z.coerce.number().optional(),
-    monthlySalary: z.coerce.number().optional(),
-    notes: z.string().optional(),
-    repeatWeekly: z.boolean().default(false),
-    repeatWeekdays: z.array(z.string()).optional(),
-  })
-  .refine(
-    (data) => {
-      if (
-        data.scheduleType === "hourly" &&
-        (data.hours === undefined || data.hours <= 0)
-      ) {
-        return false;
-      }
-      return true;
-    },
-    {
-      message: "Hours must be greater than 0 for hourly schedule",
-      path: ["hours"],
-    }
-  )
-  .refine(
-    (data) => {
-      if (
-        data.scheduleType === "hourly" &&
-        (data.hourlyRate === undefined || data.hourlyRate < 0)
-      ) {
-        return false;
-      }
-      return true;
-    },
-    {
-      message: "Rate is required for hourly schedule",
-      path: ["hourlyRate"],
-    }
-  )
-  .refine(
-    (data) => {
-      if (
-        data.scheduleType === "monthly" &&
-        (data.monthlySalary === undefined || data.monthlySalary <= 0)
-      ) {
-        return false;
-      }
-      return true;
-    },
-    {
-      message: "Salary must be greater than 0 for monthly schedule",
-      path: ["monthlySalary"],
-    }
-  );
-
-type ScheduleFormData = z.infer<typeof scheduleSchema>;
 
 const initialFormData: ScheduleFormData = {
   date: "",
@@ -203,7 +144,7 @@ export default function Schedules() {
   );
   const [showFuture, setShowFuture] = useState(false);
 
-  const form = useForm<ScheduleFormData>({
+  const form = useForm<ScheduleFormInput, any, ScheduleFormData>({
     resolver: zodResolver(scheduleSchema),
     defaultValues: initialFormData,
   });

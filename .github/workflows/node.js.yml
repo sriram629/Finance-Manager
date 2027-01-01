@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx tsc --noEmit -p tsconfig.app.json
+      - run: node --experimental-strip-types --test tests/form-validation.test.mjs
       - run: npm run build
       - run: npm audit --omit=dev --audit-level=moderate
       - run: node --test ../scripts/audit-client.test.mjs
@@ -36,6 +37,7 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci
       - run: find . -path ./node_modules -prune -o -name "*.js" -exec node --check {} \;
+      - run: node --test tests/*.test.js
       - run: npm audit --audit-level=moderate
   container:
     runs-on: ubuntu-latest

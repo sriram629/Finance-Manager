@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import { expenseSchema, type ExpenseFormData } from "@/lib/form-schemas";
 import {
   Card,
   CardContent,
@@ -73,27 +73,7 @@ interface Expense {
   notes?: string;
 }
 
-const expenseSchema = z.object({
-  date: z.string().min(1, { message: "Date is required." }),
-  place: z.string().min(1, { message: "Place/Vendor is required." }),
-  category: z.string().optional(),
-  amount: z
-    .string()
-    .trim()
-    .min(1, { message: "Amount is required." })
-    .pipe(
-      z.coerce
-        .number()
-        .min(0.01, { message: "Amount must be greater than 0." }),
-    ),
-  notes: z.string().optional(),
-  receipt: z.any().optional(),
-});
-
-type ExpenseFormInput = z.input<typeof expenseSchema>;
-type ExpenseFormData = z.output<typeof expenseSchema>;
-
-const initialFormData: ExpenseFormInput = {
+const initialFormData: ExpenseFormData = {
   date: "",
   place: "",
   category: "",
@@ -154,7 +134,7 @@ export default function Expenses() {
   const [showForm, setShowForm] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
 
-  const form = useForm<ExpenseFormInput, any, ExpenseFormData>({
+  const form = useForm<ExpenseFormData>({
     resolver: zodResolver(expenseSchema),
     defaultValues: initialFormData,
   });
@@ -259,7 +239,7 @@ export default function Expenses() {
     const dataToSubmit = new FormData();
     dataToSubmit.append("date", data.date);
     dataToSubmit.append("place", data.place);
-    dataToSubmit.append("amount", String(data.amount));
+    dataToSubmit.append("amount", String(Number(data.amount)));
     if (data.category) dataToSubmit.append("category", data.category);
     if (data.notes) dataToSubmit.append("notes", data.notes);
     if (data.receipt instanceof File) {
