@@ -16,27 +16,27 @@ The project focuses on schedule-based income tracking. The monthly income estima
 
 ### Frontend
 
-* **Framework:** React 18.3, TypeScript, Vite 7
-* **Styling:** Tailwind CSS, shadcn/ui and Radix UI components
-* **State:** TanStack Query and authentication Context
-* **Forms:** React Hook Form and Zod
-* **Charts:** Recharts
+- **Framework:** React 18.3, TypeScript, Vite 7
+- **Styling:** Tailwind CSS, shadcn/ui and Radix UI components
+- **State:** TanStack Query and authentication Context
+- **Forms:** React Hook Form and Zod
+- **Charts:** Recharts
 
 ### Backend
 
-* **Runtime:** Node.js and Express
-* **Database:** MongoDB with Mongoose
-* **Authentication:** JWT, bcryptjs, Passport Google/GitHub strategies
-* **Email:** EmailJS for verification and recovery codes
-* **Files & Reports:** Multer, SheetJS (`xlsx`), PDFKit
-* **API Documentation:** Swagger UI and swagger-jsdoc
+- **Runtime:** Node.js and Express
+- **Database:** MongoDB with Mongoose
+- **Authentication:** JWT, bcryptjs, Passport Google/GitHub strategies
+- **Email:** EmailJS for verification and recovery codes
+- **Files & Reports:** Multer, SheetJS (`xlsx`), PDFKit
+- **API Documentation:** Swagger UI and swagger-jsdoc
 
 ### Security & DevOps
 
-* **Request Controls:** Helmet headers, CORS, rate limits, and MongoDB operator sanitization
-* **Authorization:** Verified-account checks, JWT token-version checks, and user-scoped record queries
-* **Containers:** Root Dockerfile and Docker Compose for a combined frontend/API service
-* **CI:** GitHub Actions for frontend checks, dependency audits, backend syntax checks, and container builds
+- **Request Controls:** Helmet headers, CORS, rate limits, and MongoDB operator sanitization
+- **Authorization:** Verified-account checks, JWT token-version checks, and user-scoped record queries
+- **Containers:** Root Dockerfile and Docker Compose for a combined frontend/API service
+- **CI:** GitHub Actions for frontend checks, dependency audits, backend syntax checks, and container builds
 
 ---
 
@@ -44,49 +44,49 @@ The project focuses on schedule-based income tracking. The monthly income estima
 
 ### 📊 Financial Dashboard
 
-* **Income and Expenses:** Review totals and net income within a selected date range.
-* **Charts:** Daily hourly income, expenses by category, and weekly income/expense trends.
-* **Schedule View:** Inspect work entries and switch the date filters or future-schedule view.
+- **Income and Expenses:** Review totals and net income within a selected date range.
+- **Charts:** Daily hourly income, expenses by category, and weekly income/expense trends.
+- **Schedule View:** Inspect work entries and switch the date filters or future-schedule view.
 
 Data is fetched through REST endpoints and cached with TanStack Query. Dashboard queries have a five-minute stale time and do not refetch on window focus. The application does not provide a server-pushed live financial feed.
 
 ### 📅 Schedule Management
 
-* **Pay Types:** Create hourly schedules with hours and rate, or monthly schedules with a salary value.
-* **Selected Weekdays:** Repeated entries are created for selected weekdays within the chosen week's remaining dates. This action does not establish an ongoing recurrence rule.
-* **Record Editing:** Update or delete individual schedules associated with the signed-in account.
+- **Pay Types:** Create hourly schedules with hours and rate, or monthly schedules with a salary value.
+- **Selected Weekdays:** Repeated entries are created for selected weekdays within the chosen week's remaining dates. This action does not establish an ongoing recurrence rule.
+- **Record Editing:** Update or delete individual schedules associated with the signed-in account.
 
 ### 📤 Spreadsheet Import & Validation
 
-* **Accepted Files:** CSV, XLS, and XLSX uploads up to 10 MB. Only the first worksheet is parsed.
-* **Required Columns:** `date`, `hours`, and `hourly_rate`; optional columns are `tag` and `notes`.
-* **Preview:** The API returns the first ten preview rows with valid/invalid counts. Valid hourly entries are retained in a user-scoped, in-memory upload session for one hour.
-* **Confirmation:** Selected valid row numbers are submitted through a separate confirmation request before insertion into MongoDB. Restarting the server discards pending previews.
+- **Accepted Files:** CSV, XLS, and XLSX uploads up to 10 MB. Only the first worksheet is parsed.
+- **Required Columns:** `date`, `hours`, and `hourly_rate`; optional columns are `tag` and `notes`.
+- **Preview:** The API returns the first ten preview rows with valid/invalid counts. Valid hourly entries are retained in a user-scoped, in-memory upload session for one hour.
+- **Confirmation:** Selected valid row numbers are submitted through a separate confirmation request before insertion into MongoDB. Restarting the server discards pending previews.
 
 Dates use `YYYY-MM-DD`. Hours must be greater than zero and at most 24. Import validation rejects missing or invalid values; inspect the preview before confirmation.
 
 ### 💸 Expense Tracking
 
-* **Expense Records:** Add a date, place, and amount, with category and notes as applicable.
-* **Receipts:** Attach JPEG, PNG, or PDF files up to 5 MB. New receipt bytes are stored with the expense in MongoDB after temporary upload processing.
-* **Private Retrieval:** Receipt requests require authentication and ownership of the expense. Older records may rely on a local upload file.
+- **Expense Records:** Add a date, place, and amount, with category and notes as applicable.
+- **Receipts:** Attach JPEG, PNG, or PDF files up to 5 MB. New receipt bytes are stored with the expense in MongoDB after temporary upload processing.
+- **Private Retrieval:** Receipt requests require authentication and ownership of the expense. Older records may rely on a local upload file.
 
 ### 📑 Report Exports
 
-* **Scope:** Export schedules, expenses, or combined records for a selected period.
-* **Formats:** PDFKit produces PDF reports; SheetJS produces CSV and XLSX files.
-* **Review:** Compare monthly-salary figures with the calculation limitations below before relying on exported totals.
+- **Scope:** Export schedules, expenses, or combined records for a selected period.
+- **Formats:** PDFKit produces PDF reports; SheetJS produces CSV and XLSX files.
+- **Review:** Compare monthly-salary figures with the calculation limitations below before relying on exported totals.
 
 ### 🔐 Account Access
 
-* **Email Accounts:** Registration, OTP verification, password login, and recovery through EmailJS.
-* **Social Login:** Google and GitHub sign-in through backend Passport strategies.
-* **Session Checks:** Signed JWTs identify the account; protected routes also check verification status and token version.
+- **Email Accounts:** Registration, OTP verification, password login, and recovery through EmailJS.
+- **Social Login:** Google and GitHub sign-in through backend Passport strategies.
+- **Session Checks:** Signed JWTs identify the account; protected routes also check verification status and token version.
 
 ### 🖥️ Responsive Interface
 
-* **Navigation:** Dashboard, schedule entry/import, expenses, reports, and settings share a common layout.
-* **Settings:** Profile changes, password changes, and account-data export are available through account routes.
+- **Navigation:** Dashboard, schedule entry/import, expenses, reports, and settings share a common layout.
+- **Settings:** Profile changes, password changes, and account-data export are available through account routes.
 
 ---
 
@@ -143,10 +143,10 @@ The confirmation endpoint traverses the same protected middleware as other finan
 
 ### Prerequisites
 
-* Node.js 22.12+ and npm for local development
-* A reachable MongoDB instance
-* EmailJS settings for email verification/recovery and Google/GitHub OAuth settings
-* Docker with Compose for the optional container setup
+- Node.js 22.12+ and npm for local development
+- A reachable MongoDB instance
+- EmailJS settings for email verification/recovery and Google/GitHub OAuth settings
+- Docker with Compose for the optional container setup
 
 ```bash
 git clone https://github.com/sriram629/Finance-Manager.git
@@ -236,27 +236,27 @@ Open [localhost:8080](http://localhost:8080). The API runs on port 5050. Use `np
 
 ### Main Dashboard Metrics
 
-| Metric | Current calculation |
-| :--- | :--- |
-| **Current Income** | Sum of hours × hourly rate for hourly schedules in the selected period |
-| **Current Expenses** | Sum of expense amounts in the selected period |
-| **Net Income** | Current income minus current expenses |
-| **Monthly Income Estimate** | Average daily hourly income in the selected period × 30.4375 |
+| Metric                      | Current calculation                                                    |
+| :-------------------------- | :--------------------------------------------------------------------- |
+| **Current Income**          | Sum of hours × hourly rate for hourly schedules in the selected period |
+| **Current Expenses**        | Sum of expense amounts in the selected period                          |
+| **Net Income**              | Current income minus current expenses                                  |
+| **Monthly Income Estimate** | Average daily hourly income in the selected period × 30.4375           |
 
 ### Visualizations
 
-* Daily hourly-income chart and category-based expense breakdown
-* Weekly income/expense trend and a separate schedule listing
+- Daily hourly-income chart and category-based expense breakdown
+- Weekly income/expense trend and a separate schedule listing
 
 ### Known Monthly-Salary Limitation
 
 Monthly-salary records currently produce different results across code paths. This should be resolved before monthly salaries are used for financial decisions.
 
-| Code path | Treatment of a monthly salary of 4,000 |
-| :--- | :--- |
-| Schedule list and PDF schedule rows | 1,000 (`monthlySalary / 4`) |
-| CSV/XLSX schedule export data | 4,000 (full salary) |
-| Dashboard income and income charts | Excluded; these paths count hourly schedules |
+| Code path                           | Treatment of a monthly salary of 4,000       |
+| :---------------------------------- | :------------------------------------------- |
+| Schedule list and PDF schedule rows | 1,000 (`monthlySalary / 4`)                  |
+| CSV/XLSX schedule export data       | 4,000 (full salary)                          |
+| Dashboard income and income charts  | Excluded; these paths count hourly schedules |
 
 The README reflects the present behavior. A consistent salary-allocation rule and regression tests are still required. These exports should be reviewed as personal records, not certified accounting or tax reports.
 
@@ -328,24 +328,24 @@ Swagger UI is served at `/api/docs`. The table below lists routes implemented in
 
 ### Core Endpoints
 
-| Method | Path | Purpose |
-| :--- | :--- | :--- |
-| POST | `/api/auth/register` | Register an email account |
-| POST | `/api/auth/verify-otp` | Verify an account code |
-| POST | `/api/auth/login` | Password login |
-| POST | `/api/auth/exchange` | Exchange an OAuth ticket and verifier |
-| GET / POST | `/api/schedules` | List or create schedules |
-| PUT / DELETE | `/api/schedules/:id` | Edit or remove an owned schedule |
-| POST | `/api/schedules/upload` | Parse an uploaded spreadsheet and return preview |
-| POST | `/api/schedules/confirm-upload` | Import selected valid rows |
-| GET | `/api/schedules/template` | Download import template |
-| GET / POST | `/api/expenses` | List or create expenses |
-| PUT / DELETE | `/api/expenses/:id` | Edit or remove an owned expense |
-| GET | `/api/expenses/:id/receipt` | Download an owned receipt |
-| GET | `/api/reports/dashboard` | Dashboard totals and chart data |
-| POST | `/api/reports/generate` | Generate a report |
-| GET | `/api/reports/quick-export` | Export using a preset |
-| GET | `/api/user/profile` | Read the signed-in profile |
+| Method       | Path                            | Purpose                                          |
+| :----------- | :------------------------------ | :----------------------------------------------- |
+| POST         | `/api/auth/register`            | Register an email account                        |
+| POST         | `/api/auth/verify-otp`          | Verify an account code                           |
+| POST         | `/api/auth/login`               | Password login                                   |
+| POST         | `/api/auth/exchange`            | Exchange an OAuth ticket and verifier            |
+| GET / POST   | `/api/schedules`                | List or create schedules                         |
+| PUT / DELETE | `/api/schedules/:id`            | Edit or remove an owned schedule                 |
+| POST         | `/api/schedules/upload`         | Parse an uploaded spreadsheet and return preview |
+| POST         | `/api/schedules/confirm-upload` | Import selected valid rows                       |
+| GET          | `/api/schedules/template`       | Download import template                         |
+| GET / POST   | `/api/expenses`                 | List or create expenses                          |
+| PUT / DELETE | `/api/expenses/:id`             | Edit or remove an owned expense                  |
+| GET          | `/api/expenses/:id/receipt`     | Download an owned receipt                        |
+| GET          | `/api/reports/dashboard`        | Dashboard totals and chart data                  |
+| POST         | `/api/reports/generate`         | Generate a report                                |
+| GET          | `/api/reports/quick-export`     | Export using a preset                            |
+| GET          | `/api/user/profile`             | Read the signed-in profile                       |
 
 `GET /api/health` returns a process status response. It does not execute a database connectivity probe on each request.
 
@@ -358,46 +358,46 @@ Swagger UI is served at `/api/docs`. The table below lists routes implemented in
 
 ### Website Page
 
-Public landing page captured on 26 October 2026 after loading. The overview illustration contains example values.
+Public landing page after loading. The overview illustration contains example values.
 
-![Current Finance Manager landing page](./screenshots/landing-current.png)
+![Finance Manager landing page](./screenshots/landing.png)
 
 ### Authentication Flow
 
-Current login page, captured on 26 October 2026.
+Login page.
 
-![Current Finance Manager login page](./screenshots/login-current.png)
+![Finance Manager login page](./screenshots/login.png)
 
-The remaining images are retained from the earlier gallery. They may differ from the current interface; updated authenticated views require a demo account with non-sensitive sample records.
+Registration and Verification Pages
 
-| Create Account | Email Verification |
-| :---: | :---: |
-| ![Earlier registration view](./screenshots/register.png) | ![Earlier verification view](./screenshots/verify.png) |
+|                  Create Account                  |               Email Verification                |
+| :----------------------------------------------: | :---------------------------------------------: |
+| ![registration view](./screenshots/register.png) | ![=verification view](./screenshots/verify.png) |
 
 ### Dashboard Views
 
-| Main Dashboard | Analytics Dashboard |
-| :---: | :---: |
-| ![Earlier dashboard](./screenshots/dashboard.png) | ![Earlier analytics view](./screenshots/dashboard2.png) |
+|                 Main Dashboard                 |                   Analytics Dashboard                   |
+| :--------------------------------------------: | :-----------------------------------------------------: |
+| ![dashboard view](./screenshots/dashboard.png) | ![Earlier analytics view](./screenshots/dashboard2.png) |
 
 ### Schedule Management
 
 ![Earlier schedule overview](./screenshots/schedules2.png)
 
-| Add Schedule | Spreadsheet Upload |
-| :---: | :---: |
+|                     Add Schedule                      |                  Spreadsheet Upload                  |
+| :---------------------------------------------------: | :--------------------------------------------------: |
 | ![Earlier schedule form](./screenshots/schedules.png) | ![Earlier upload view](./screenshots/schedules3.png) |
 
 ### Expense Management
 
-| Expense Tracking | Expense Form |
-| :---: | :---: |
+|                   Expense Tracking                    |                    Expense Form                     |
+| :---------------------------------------------------: | :-------------------------------------------------: |
 | ![Earlier expenses view](./screenshots/expenses2.png) | ![Earlier expense form](./screenshots/expenses.png) |
 
 ### Reports & Settings
 
-| Report Generation | Settings |
-| :---: | :---: |
+|                 Report Generation                  |                       Settings                        |
+| :------------------------------------------------: | :---------------------------------------------------: |
 | ![Earlier reports view](./screenshots/reports.png) | ![Earlier settings view](./screenshots/settings2.png) |
 
 ![Earlier profile settings](./screenshots/settings.png)
@@ -424,16 +424,16 @@ Import multiple hourly shifts, inspect validation results, and compare recorded 
 
 ## 🚀 Runtime Limits & Validation
 
-| Area | Current setting |
-| :--- | :--- |
-| Receipt upload | 5 MB; JPEG, PNG, PDF |
-| Schedule upload | 10 MB; CSV, XLS, XLSX |
-| Import preview | First ten rows; counts cover parsed rows |
-| Pending import | User-scoped server memory; expires after one hour |
-| Authentication requests | 10 per 15-minute window |
-| Protected API requests | 100 per 15-minute window |
-| JWT lifetime | One hour by default |
-| OAuth login ticket | One minute, single-use, bound to a verifier |
+| Area                    | Current setting                                   |
+| :---------------------- | :------------------------------------------------ |
+| Receipt upload          | 5 MB; JPEG, PNG, PDF                              |
+| Schedule upload         | 10 MB; CSV, XLS, XLSX                             |
+| Import preview          | First ten rows; counts cover parsed rows          |
+| Pending import          | User-scoped server memory; expires after one hour |
+| Authentication requests | 10 per 15-minute window                           |
+| Protected API requests  | 100 per 15-minute window                          |
+| JWT lifetime            | One hour by default                               |
+| OAuth login ticket      | One minute, single-use, bound to a verifier       |
 
 No measured dashboard latency, import speed, or time-saving percentage is claimed.
 

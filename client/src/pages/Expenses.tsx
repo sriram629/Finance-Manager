@@ -77,20 +77,27 @@ const expenseSchema = z.object({
   date: z.string().min(1, { message: "Date is required." }),
   place: z.string().min(1, { message: "Place/Vendor is required." }),
   category: z.string().optional(),
-  amount: z.coerce
-    .number()
-    .min(0.01, { message: "Amount must be greater than 0." }),
+  amount: z
+    .string()
+    .trim()
+    .min(1, { message: "Amount is required." })
+    .pipe(
+      z.coerce
+        .number()
+        .min(0.01, { message: "Amount must be greater than 0." }),
+    ),
   notes: z.string().optional(),
   receipt: z.any().optional(),
 });
 
-type ExpenseFormData = z.infer<typeof expenseSchema>;
+type ExpenseFormInput = z.input<typeof expenseSchema>;
+type ExpenseFormData = z.output<typeof expenseSchema>;
 
-const initialFormData: ExpenseFormData = {
+const initialFormData: ExpenseFormInput = {
   date: "",
   place: "",
   category: "",
-  amount: 0,
+  amount: "",
   notes: "",
   receipt: null,
 };
@@ -147,7 +154,7 @@ export default function Expenses() {
   const [showForm, setShowForm] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
 
-  const form = useForm<ExpenseFormData>({
+  const form = useForm<ExpenseFormInput, any, ExpenseFormData>({
     resolver: zodResolver(expenseSchema),
     defaultValues: initialFormData,
   });
@@ -228,7 +235,7 @@ export default function Expenses() {
         "expenses",
       ]);
       queryClient.setQueryData<Expense[]>(["expenses"], (oldData = []) =>
-        oldData.filter((exp) => exp._id !== deletedExpenseId)
+        oldData.filter((exp) => exp._id !== deletedExpenseId),
       );
       return { previousExpenses };
     },
@@ -279,7 +286,7 @@ export default function Expenses() {
       date: expense.date.split("T")[0],
       place: expense.place,
       category: expense.category || "",
-      amount: expense.amount,
+      amount: String(expense.amount),
       notes: expense.notes || "",
       receipt: null,
     });
@@ -464,16 +471,8 @@ export default function Expenses() {
                               type="number"
                               step="0.01"
                               min="0"
-                              placeholder="0.00"
+                              placeholder="Enter amount"
                               {...field}
-                              onChange={(e) =>
-                                field.onChange(
-                                  e.target.value === ""
-                                    ? undefined
-                                    : e.target.valueAsNumber
-                                )
-                              }
-                              value={field.value ?? ""}
                               disabled={isMutating}
                             />
                           </FormControl>
@@ -519,7 +518,7 @@ export default function Expenses() {
                             disabled={isMutating}
                             onChange={(e) =>
                               field.onChange(
-                                e.target.files ? e.target.files[0] : null
+                                e.target.files ? e.target.files[0] : null,
                               )
                             }
                           />
@@ -535,14 +534,24 @@ export default function Expenses() {
                         type="button"
                         onClick={async () => {
                           try {
-                            const response = await api.get(`/expenses/${editingExpense._id}/receipt`, { responseType: "blob" });
+                            const response = await api.get(
+                              `/expenses/${editingExpense._id}/receipt`,
+                              { responseType: "blob" },
+                            );
                             const url = URL.createObjectURL(response.data);
                             const link = document.createElement("a");
                             link.href = url;
-                            link.download = editingExpense.receiptUrl?.split("/").pop() || "receipt";
+                            link.download =
+                              editingExpense.receiptUrl?.split("/").pop() ||
+                              "receipt";
                             link.click();
                             setTimeout(() => URL.revokeObjectURL(url), 1000);
-                          } catch { toast({ title: "Could not download receipt", variant: "destructive" }); }
+                          } catch {
+                            toast({
+                              title: "Could not download receipt",
+                              variant: "destructive",
+                            });
+                          }
                         }}
                         className="text-primary hover:underline"
                       >
@@ -640,7 +649,7 @@ export default function Expenses() {
                             onClick={() => handleEdit(expense)}
                             disabled={isMutating}
                             aria-label={`Edit expense on ${new Date(
-                              expense.date
+                              expense.date,
                             ).toLocaleDateString()}`}
                           >
                             <Edit className="h-4 w-4" />
@@ -655,7 +664,7 @@ export default function Expenses() {
                                   isMutating || deleteMutation.isPending
                                 }
                                 aria-label={`Delete expense on ${new Date(
-                                  expense.date
+                                  expense.date,
                                 ).toLocaleDateString()}`}
                               >
                                 <Trash2 className="h-4 w-4" />
